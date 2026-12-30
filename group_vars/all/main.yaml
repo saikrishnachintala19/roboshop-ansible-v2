@@ -1,12 +1,18 @@
-ansible_user: "{{ vault_ansible_user }}"
-ansible_password: "{{ vault_ansible_password }}"
-mysql_root_password: "{{vault_mysql_root_password}}"
-rabbitmq_user: "{{rabbitmq_roboshop_user}}"
-rabbitmq_password: "{{rabbitmq_roboshop_password}}"
-shipping_db_user: "{{ vault_shipping_db_user }}"
-shipping_db_password: "{{ vault_shipping_db_password }}"
-roboshop_payment_user: "{{vault_roboshop_payment_user}}"
-roboshop_payment_password: "{{vault_roboshop_payment_password}}"
+# ansible_user: "{{ vault_ansible_user }}"
+# ansible_password: "{{ vault_ansible_password }}"
+# mysql_root_password: "{{vault_mysql_root_password}}"
+# rabbitmq_user: "{{rabbitmq_roboshop_user}}"
+# rabbitmq_password: "{{rabbitmq_roboshop_password}}"
+# shipping_db_user: "{{ vault_shipping_db_user }}"
+# shipping_db_password: "{{ vault_shipping_db_password }}"
+# roboshop_payment_user: "{{vault_roboshop_payment_user}}"
+# roboshop_payment_password: "{{vault_roboshop_payment_password}}"
+
+#above using vault same without vault is diffecult to store passwors so we use aws secreat manager
+#so we define like this for examplw
+#ansible_user: "{{ lookup('amazon.aws.secretsmanager_secret', 'roboshop/dev/ansible', region='us-east-1') | from_json | json_query('vault_ansible_user') }}"
+#ansible_password: "{{ lookup('amazon.aws.secretsmanager_secret', 'roboshop/dev/ansible', region='us-east-1') | from_json | json_query('vault_ansible_password') }}"
+
 
 mongodb_host: mongo.saikrishna-lab.online
 redis_host: redis.saikrishna-lab.online
