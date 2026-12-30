@@ -14,6 +14,12 @@
 #ansible_password: "{{ lookup('amazon.aws.secretsmanager_secret', 'roboshop/dev/ansible', region='us-east-1') | from_json | json_query('vault_ansible_password') }}"
 
 
+#above using vault same without vault is diffecult to store passwors so we use aws secreat manager
+#so we define like this for examplw
+#ansible_user: "{{ lookup('amazon.aws.secretsmanager_secret', 'roboshop/dev/ansible', region='us-east-1') | from_json | json_query('vault_ansible_user') }}"
+#ansible_password: "{{ lookup('amazon.aws.secretsmanager_secret', 'roboshop/dev/ansible', region='us-east-1') | from_json | json_query('vault_ansible_password') }}"
+
+
 mongodb_host: mongo.saikrishna-lab.online
 redis_host: redis.saikrishna-lab.online
 mysql_host: mysql.saikrishna-lab.online
